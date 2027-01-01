@@ -226,22 +226,28 @@
       }
       /* ---- camera density measurement ---- */
       .cam-rule {
-        display: grid; grid-template-columns: 1fr 320px; gap: 18px; align-items: center;
+        display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: center;
         margin: 0 0 18px; padding: 18px;
         border: 2px solid var(--accent); border-radius: 16px; background: var(--accent-soft);
       }
+      .cam-rule > * { min-width: 0; }
       .cam-rule h3 {
         margin: 0 0 10px; font-size: clamp(21px, 5.5vw, 26px); font-weight: 800;
-        line-height: 1.32; letter-spacing: -.02em; word-break: keep-all;
+        line-height: 1.32; letter-spacing: -.02em;
       }
-      .cam-rule ol, .cam-rule .rule-warn { word-break: keep-all; }
+      /* Chinese has no spaces between words: keep-all (carried over from the
+         Korean version) makes each clause unbreakable and pushes the text
+         and the example figure out of the card. Let it break normally. */
+      .cam-rule h3, .cam-rule ol, .cam-rule .rule-warn, .cam-example figcaption {
+        word-break: normal; overflow-wrap: break-word;
+      }
       .cam-rule h3 .hl { color: var(--accent); }
       .cam-rule ol { margin: 0; padding-left: 22px; font-size: 15.5px; font-weight: 600; line-height: 1.6; }
       .cam-rule ol li + li { margin-top: 4px; }
       .cam-rule .rule-warn { margin: 12px 0 0; font-size: 15px; font-weight: 800; line-height: 1.55; color: var(--fail); }
-      .cam-example { margin: 0; }
+      .cam-example { margin: 0; min-width: 0; }
       .cam-example svg {
-        display: block; width: 100%; height: auto; border-radius: 16px;
+        display: block; width: 100%; max-width: 100%; height: auto; border-radius: 16px;
         background: #33506b; box-shadow: var(--shadow);
       }
       .cam-example figcaption {
@@ -271,10 +277,17 @@
       .cam-example .ex-label { fill: #fff; font-size: 14.5px; font-weight: 800; }
       .cam-example .ex-cam { fill: #fff; font-size: 13px; font-weight: 800; }
       @media (max-width: 640px) {
-        .cam-rule { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+        .cam-rule { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
         .cam-example { max-width: 380px; width: 100%; margin: 0 auto; }
       }
-      .cam-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .cam-actions {
+        display: grid; grid-template-columns: 1.35fr .65fr 1fr; gap: 8px; margin-bottom: 14px;
+      }
+      .cam-actions .cam-btn { min-width: 0; text-align: center; }
+      @media (max-width: 640px) {
+        .cam-actions { grid-template-columns: 1fr 1fr; }
+        .cam-actions .cam-btn.primary { grid-column: 1 / -1; }
+      }
       .cam-btn {
         appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
         min-height: 48px; padding: 10px 16px; border-radius: 12px; cursor: pointer;
@@ -304,7 +317,15 @@
       .chip {
         appearance: none; min-height: 42px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
         border: 1.5px solid var(--line); background: var(--input-bg); color: var(--ink);
-        font: inherit; font-size: 14px; font-weight: 700;
+        font: inherit; font-size: 14px; font-weight: 700; text-align: center;
+      }
+      /* equal columns so chip edges line up instead of ragged natural widths */
+      #cam-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #cam-presets .chip { min-width: 0; padding: 8px 6px; }
+      #cam-structures .chip { flex: 1 1 0; min-width: 0; padding: 8px 4px; }
+      @media (max-width: 640px) {
+        #cam-presets { grid-template-columns: 1fr 1fr; }
+        #cam-presets .chip:last-child { grid-column: 1 / -1; }
       }
       .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
       .cam-rotate { display: flex; align-items: center; gap: 12px; }
@@ -314,9 +335,16 @@
         appearance: none; border: 1.5px solid var(--line); background: var(--input-bg); color: var(--ink);
         border-radius: 10px; min-height: 40px; padding: 6px 12px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
       }
-      .cam-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin-top: 18px; }
-      .cam-tools .seg { flex: 1 1 220px; }
-      .cam-tools .seg button { flex: 1; }
+      .cam-tools {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px;
+        align-items: stretch; margin-top: 18px;
+      }
+      .cam-tools .seg { min-width: 0; }
+      .cam-tools .seg button { flex: 1; min-width: 0; padding: 0 6px; }
+      @media (max-width: 640px) {
+        .cam-tools { grid-template-columns: 1fr 1fr; }
+        .cam-tools .toggle-btn { padding: 10px 6px; font-size: 14px; }
+      }
       .toggle-btn {
         appearance: none; min-height: 50px; padding: 10px 16px; border-radius: 12px; cursor: pointer;
         border: 1.5px solid var(--line); background: var(--input-bg); color: var(--ink);
@@ -326,12 +354,16 @@
       @media (prefers-color-scheme: dark) {
         .toggle-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
       }
-      .results.cam-results { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-      .cam-results .result { padding: 14px 6px; }
+      .results.cam-results { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+      .cam-results .result {
+        padding: 14px 6px; display: flex; flex-direction: column; align-items: center;
+      }
       .cam-results .r-value { font-size: 27px; }
-      .cam-results .r-label { font-size: 12.5px; }
+      .cam-results .r-label { font-size: 12.5px; white-space: nowrap; }
+      /* one line in every column, so the badges below sit at the same height */
+      .cam-results .r-unit { font-size: 12px; white-space: nowrap; margin-bottom: 7px; }
       .conf {
-        display: inline-block; margin-top: 7px; font-size: 11.5px; font-weight: 800;
+        display: inline-block; margin-top: auto; font-size: 11.5px; font-weight: 800;
         border-radius: 999px; padding: 3px 9px; background: var(--card); color: var(--muted);
       }
       .conf.high { background: var(--pass-soft); color: var(--pass); }
@@ -355,7 +387,7 @@
         position: absolute; left: 10px; right: 10px; top: 10px; z-index: 3;
         background: rgba(8, 18, 26, .78); color: #fff; border-radius: 12px;
         padding: 10px 12px; font-size: 14.5px; font-weight: 700; line-height: 1.5;
-        text-align: center; word-break: keep-all; pointer-events: none;
+        text-align: center; word-break: normal; overflow-wrap: break-word; pointer-events: none;
       }
       .live-top .hl { color: #ffd166; }
       .live-guide {
@@ -404,6 +436,7 @@
       }
       .live-msg[hidden] { display: none; }
       .live-fallback { margin-top: 10px; }
+      .live-fallback .cam-btn { display: flex; width: 100%; text-align: center; }
       .live-fallback[hidden] { display: none; }
       @media (max-width: 480px) {
         .cam-results .r-value { font-size: 22px; }
@@ -827,7 +860,7 @@
 
           <div class="cam-rule">
             <div>
-              <h3>拍摄时请务必在面料旁放一把尺子，<br />将方框的一边对准尺子的 <span class="hl">1英寸</span>再拍摄</h3>
+              <h3>拍摄时请务必在面料旁<br />放一把尺子，将方框的一边<br />对准尺子的 <span class="hl">1英寸</span>再拍摄</h3>
               <ol>
                 <li>在面料旁放一把尺子。</li>
                 <li>点击下方“用相机拍摄”，拍摄画面会显示方框。</li>
@@ -871,8 +904,9 @@
                   <rect class="ex-box" x="70" y="116" width="120" height="120" />
                   <circle class="ex-handle" cx="190" cy="236" r="11" />
                   <path class="ex-handle-line" d="M185 241 L195 231 M189 241 L195 235" />
-                  <rect class="ex-pill" x="70" y="246" width="180" height="30" rx="15" />
-                  <text class="ex-label" x="160" y="266" text-anchor="middle">方框一边 = 1英寸</text>
+                  <!-- label pill centered under the square (square spans x=70..190, center 130) -->
+                  <rect class="ex-pill" x="55" y="246" width="150" height="30" rx="15" />
+                  <text class="ex-label" x="130" y="266" text-anchor="middle">方框一边 = 1英寸</text>
                   <!-- camera screen chrome -->
                   <rect class="ex-pill" x="22" y="15" width="94" height="23" rx="11.5" />
                   <circle class="ex-rec" cx="37" cy="26.5" r="4.5" />
