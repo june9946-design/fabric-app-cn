@@ -106,26 +106,20 @@
         padding: 10px 0 12px;
         background: linear-gradient(var(--bg) 82%, transparent);
       }
-      /* each menu button carries its own color (--c): tinted face,
-         colored border, and a solid number badge */
-      nav.menu button:nth-child(1) { --c: #0d7a8a; }
-      nav.menu button:nth-child(2) { --c: #2f6fb2; }
-      nav.menu button:nth-child(3) { --c: #7c4dbd; }
-      nav.menu button:nth-child(4) { --c: #b45f06; }
-      nav.menu button:nth-child(5) { --c: #c73e5a; }
-      nav.menu button:nth-child(6) { --c: #178a50; }
-      nav.menu button:nth-child(7) { --c: #b83280; }
+      /* All menu buttons share one solid navy so the menu reads as a
+         single block, clearly set apart from the white content cards
+         below. The selected button shifts to the teal accent. */
       nav.menu button {
         appearance: none;
-        border: 1.5px solid color-mix(in srgb, var(--c) 55%, var(--card));
-        background: color-mix(in srgb, var(--c) 14%, var(--card));
-        color: var(--ink); border-radius: 16px; min-height: 70px;
+        border: 1.5px solid #14324f;
+        background: #14324f;
+        color: #fff; border-radius: 16px; min-height: 70px;
         font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
         padding: 9px 2px; box-shadow: var(--shadow); white-space: nowrap;
       }
       @media (prefers-color-scheme: dark) {
-        nav.menu button { background: color-mix(in srgb, var(--c) 28%, var(--card)); }
+        nav.menu button { background: #1e3d5a; border-color: #2c547a; }
       }
       nav.menu button:last-child { grid-column: span 2; }
       @media (max-width: 380px) {
@@ -136,14 +130,15 @@
       }
       nav.menu button .no {
         font-size: 17px; font-weight: 800; color: #fff;
-        background: var(--c); border-radius: 999px;
+        background: rgba(255,255,255,.22); border-radius: 999px;
         width: 30px; height: 30px; display: grid; place-items: center; flex: none;
         font-variant-numeric: tabular-nums;
       }
       nav.menu button[aria-selected="true"] {
-        background: var(--c); color: #fff; border-color: var(--c);
+        background: #0d7a8a; color: #fff; border-color: #0d7a8a;
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), var(--shadow);
       }
-      nav.menu button[aria-selected="true"] .no { background: rgba(255,255,255,.3); color: #fff; }
+      nav.menu button[aria-selected="true"] .no { background: #fff; color: #0d6e7e; }
 
       /* ---- panels & cards ---- */
       section.panel { display: none; }
