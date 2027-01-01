@@ -1111,12 +1111,12 @@
               <li>把 <b>A 标记</b>拖到基准面料上，<b>B 标记</b>拖到要比较的面料上。选纯色处，避开印花、条纹和布边。</li>
               <li>标记周围一小片区域的颜色会被平均后计算，织纹的影响会减小。</li>
             </ol>
-            <p class="de-rule"><span class="hl">ΔE ≤ 1 可视为同一颜色</span>，肉眼几乎看不出差别；<br /><span class="hl">ΔE 超过 2，肉眼就能看出差异。</span></p>
+            <p class="de-rule"><span class="hl">ΔE ≤ 1.5 可视为同一颜色</span>，肉眼几乎看不出差别；<br /><span class="hl">ΔE 超过 3，差异就明显了。</span></p>
             <div class="de-bands">
-              <div class="de-band b1"><span class="b-range">ΔE ≤ 1</span><span class="b-text">几乎同色<br />肉眼难分辨</span></div>
-              <div class="de-band b2"><span class="b-range">1 ~ 2</span><span class="b-text">轻微差异<br />仔细看能看出</span></div>
-              <div class="de-band b3"><span class="b-range">2 ~ 3.5</span><span class="b-text">差异明显<br />一眼能看出</span></div>
-              <div class="de-band b4"><span class="b-range">ΔE &gt; 3.5</span><span class="b-text">明显不同色<br />需确认批次</span></div>
+              <div class="de-band b1"><span class="b-range">ΔE ≤ 1.5</span><span class="b-text">几乎同色<br />肉眼难分辨</span></div>
+              <div class="de-band b2"><span class="b-range">1.5 ~ 3</span><span class="b-text">轻微差异<br />仔细看能看出</span></div>
+              <div class="de-band b3"><span class="b-range">3 ~ 4.5</span><span class="b-text">差异明显<br />一眼能看出</span></div>
+              <div class="de-band b4"><span class="b-range">ΔE &gt; 4.5</span><span class="b-text">明显不同色<br />需确认批次</span></div>
             </div>
           </div>
 
@@ -1164,12 +1164,12 @@
             <div class="result">
               <div class="r-label">色差 ΔE (CIEDE2000)</div>
               <div class="r-value" id="color-de">—</div>
-              <div class="r-unit" id="color-de-note">ΔE ≤ 1 同一颜色 · 超过 2 肉眼可见差异</div>
+              <div class="r-unit" id="color-de-note">ΔE ≤ 1.5 同一颜色 · 超过 3 差异明显</div>
             </div>
           </div>
           <div class="de-scale" aria-hidden="true">
             <div class="scale-bar"><span class="scale-pin" id="color-scale-pin" style="left:0%"></span></div>
-            <div class="scale-labels"><span>0 同色</span><span>1</span><span>2 可见差异</span><span>3.5</span><span>5+ 不同色</span></div>
+            <div class="scale-labels"><span>0 同色</span><span>1.5</span><span>3 差异明显</span><span>4.5</span><span>6+ 不同色</span></div>
           </div>
           <div class="verdict" id="color-verdict">—</div>
           <p class="ref-line" id="color-direction"></p>
@@ -2154,16 +2154,16 @@
 
           var de = deltaE00(la, lb);
           $("color-de").textContent = de.toFixed(2);
-          $("color-scale-pin").style.left = clamp(de / 5 * 100, 0, 100) + "%";
+          $("color-scale-pin").style.left = clamp(de / 6 * 100, 0, 100) + "%";
           var verdict = $("color-verdict");
           var label, cls;
-          if (de <= 1) { label = "几乎同色"; cls = "pass"; }
-          else if (de <= 2) { label = "轻微差异"; cls = "warn"; }
-          else if (de <= 3.5) { label = "差异明显"; cls = "fail"; }
+          if (de <= 1.5) { label = "几乎同色"; cls = "pass"; }
+          else if (de <= 3) { label = "轻微差异"; cls = "warn"; }
+          else if (de <= 4.5) { label = "差异明显"; cls = "fail"; }
           else { label = "明显不同色"; cls = "fail"; }
           verdict.className = "verdict " + cls;
           verdict.innerHTML = label +
-            "<small>ΔE ≤ 1 可视为同一颜色 · 超过 2 肉眼就能看出差异</small>";
+            "<small>ΔE ≤ 1.5 可视为同一颜色 · 超过 3 差异就明显了</small>";
 
           var parts = [];
           var dL = lb.L - la.L, da = lb.a - la.a, db = lb.b - la.b;
