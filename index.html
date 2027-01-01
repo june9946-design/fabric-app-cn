@@ -35,6 +35,12 @@
         --warn-soft: #fdf3e0;
         --warn-ink: #8a5a00;
         --input-bg: #f7f9fb;
+        --menu-bg: #173a56;
+        --menu-line: #173a56;
+        --menu-ink: #ffffff;
+        --menu-no: #a8d8e0;
+        --menu-sel: #0d6e7e;
+        --menu-sel-line: #0a5a67;
         --shadow: 0 1px 3px rgba(20, 50, 79, .08), 0 8px 24px rgba(20, 50, 79, .05);
       }
       @media (prefers-color-scheme: dark) {
@@ -55,6 +61,12 @@
           --warn-soft: #3a2c10;
           --warn-ink: #f2c66d;
           --input-bg: #101a24;
+          --menu-bg: #1d3448;
+          --menu-line: #2c4a63;
+          --menu-ink: #e8f2f8;
+          --menu-no: #8fd0dd;
+          --menu-sel: #17879a;
+          --menu-sel-line: #2aa7ba;
           --shadow: 0 1px 3px rgba(0,0,0,.4);
         }
       }
@@ -102,43 +114,52 @@
       /* ---- menu ---- */
       nav.menu {
         position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-        display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+        display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px;
         padding: 10px 0 12px;
         background: linear-gradient(var(--bg) 82%, transparent);
       }
-      /* All menu buttons share one solid navy so the menu reads as a
-         single block, clearly set apart from the white content cards
-         below. The selected button shifts to the teal accent. */
+      /* 7 tabs in two rows: 1–4 on top, 5–7 below */
+      nav.menu button:nth-child(-n+4) { grid-column: span 3; }
+      nav.menu button:nth-child(n+5) { grid-column: span 4; }
+      /* all tabs share one dark color, set apart from the light content cards below;
+         only the selected tab shifts to the accent teal */
       nav.menu button {
-        appearance: none;
-        border: 1.5px solid #14324f;
-        background: #14324f;
-        color: #fff; border-radius: 16px; min-height: 70px;
-        font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-        padding: 9px 2px; box-shadow: var(--shadow); white-space: nowrap;
-      }
-      @media (prefers-color-scheme: dark) {
-        nav.menu button { background: #1e3d5a; border-color: #2c547a; }
-      }
-      nav.menu button:last-child { grid-column: span 2; }
-      @media (max-width: 380px) {
-        nav.menu button { font-size: 14px; }
-      }
-      @media (min-width: 640px) {
-        nav.menu button { flex-direction: row; gap: 8px; font-size: 15.5px; min-height: 60px; padding: 8px 4px; }
+        appearance: none; border: 1.5px solid var(--menu-line); background: var(--menu-bg);
+        color: var(--menu-ink); border-radius: 14px; min-height: 58px;
+        font: inherit; font-size: 16px; font-weight: 800; letter-spacing: -.01em; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; gap: 7px;
+        padding: 8px 4px; box-shadow: var(--shadow); white-space: nowrap;
       }
       nav.menu button .no {
-        font-size: 17px; font-weight: 800; color: #fff;
-        background: rgba(255,255,255,.22); border-radius: 999px;
-        width: 30px; height: 30px; display: grid; place-items: center; flex: none;
-        font-variant-numeric: tabular-nums;
+        font-size: 25px; font-weight: 900; line-height: 1; flex: none;
+        color: var(--menu-no); font-variant-numeric: tabular-nums;
       }
       nav.menu button[aria-selected="true"] {
-        background: #0d7a8a; color: #fff; border-color: #0d7a8a;
-        box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), var(--shadow);
+        background: var(--menu-sel); color: #fff; border-color: var(--menu-sel-line);
       }
-      nav.menu button[aria-selected="true"] .no { background: #fff; color: #0d6e7e; }
+      nav.menu button[aria-selected="true"] .no { color: #fff; }
+      /* No.4 keeps its full name 美标四分制 (5 chars): tighten just that
+         label so it fits the same-size button without shortening */
+      nav.menu button:nth-child(4) { gap: 4px; letter-spacing: -.04em; }
+      @media (max-width: 560px) {
+        nav.menu { gap: 6px; }
+        nav.menu button { font-size: 14px; gap: 5px; padding: 8px 2px; min-height: 56px; }
+        nav.menu button .no { font-size: 23px; }
+        nav.menu button:nth-child(4) { font-size: 13px; gap: 3px; }
+        nav.menu button:nth-child(4) .no { font-size: 21px; }
+      }
+      @media (max-width: 400px) {
+        nav.menu button { font-size: 13px; gap: 4px; }
+        nav.menu button .no { font-size: 22px; }
+        nav.menu button:nth-child(4) { font-size: 12px; gap: 3px; }
+        nav.menu button:nth-child(4) .no { font-size: 20px; }
+      }
+      @media (max-width: 340px) {
+        nav.menu button { font-size: 12px; }
+        nav.menu button .no { font-size: 20px; }
+        nav.menu button:nth-child(4) { font-size: 10.5px; }
+        nav.menu button:nth-child(4) .no { font-size: 19px; }
+      }
 
       /* ---- panels & cards ---- */
       section.panel { display: none; }
