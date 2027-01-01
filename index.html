@@ -102,16 +102,20 @@
       /* ---- menu ---- */
       nav.menu {
         position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
         padding: 10px 0 12px;
         background: linear-gradient(var(--bg) 82%, transparent);
       }
       nav.menu button {
         appearance: none; border: 1px solid var(--line); background: var(--card);
         color: var(--ink); border-radius: 14px; min-height: 52px;
-        font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
-        display: flex; align-items: center; justify-content: center; gap: 7px;
-        padding: 8px 4px; box-shadow: var(--shadow);
+        font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        padding: 7px 2px; box-shadow: var(--shadow); white-space: nowrap;
+      }
+      nav.menu button:last-child { grid-column: span 2; }
+      @media (min-width: 640px) {
+        nav.menu button { flex-direction: row; gap: 7px; font-size: 15px; padding: 8px 4px; }
       }
       nav.menu button .no {
         font-size: 11px; font-weight: 800; color: var(--accent);
@@ -442,6 +446,70 @@
         .cam-results .r-value { font-size: 22px; }
         .cam-btn { flex: 1 1 auto; padding: 10px 10px; font-size: 14.5px; }
       }
+
+      /* ---- 7. color value comparison (ΔE) ---- */
+      .color-guide {
+        margin: 0 0 18px; padding: 18px;
+        border: 2px solid var(--accent); border-radius: 16px; background: var(--accent-soft);
+      }
+      .color-guide h3 { margin: 0 0 10px; font-size: 18px; letter-spacing: -.01em; }
+      .color-guide ol { margin: 0; padding-left: 22px; font-size: 15px; font-weight: 600; line-height: 1.65; }
+      .color-guide ol li + li { margin-top: 3px; }
+      .color-guide .de-rule {
+        margin: 14px 0 0; padding: 13px 14px; border-radius: 12px;
+        background: var(--card); font-size: 16.5px; font-weight: 800; line-height: 1.55; text-align: center;
+      }
+      .color-guide .de-rule .hl { color: var(--accent); }
+      .de-bands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+      .de-band { border-radius: 12px; padding: 10px 6px; text-align: center; background: var(--card); }
+      .de-band .b-range { display: block; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .de-band .b-text { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.45; }
+      .de-band.b1 .b-range { color: var(--pass); }
+      .de-band.b2 .b-range { color: var(--warn-ink); }
+      .de-band.b3 .b-range, .de-band.b4 .b-range { color: var(--fail); }
+      @media (max-width: 560px) { .de-bands { grid-template-columns: 1fr 1fr; } }
+      .color-stage {
+        position: relative; width: 100%; aspect-ratio: 3 / 2;
+        border-radius: 16px; overflow: hidden; background: #20262c;
+        border: 1px solid var(--line); touch-action: none; user-select: none; -webkit-user-select: none;
+      }
+      #color-img { display: block; width: 100%; height: 100%; }
+      .color-marker {
+        position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+        border-radius: 50%; border: 3px solid #fff; outline: 2px solid rgba(10, 20, 30, .55);
+        display: grid; place-items: center; cursor: grab; touch-action: none;
+        font-size: 16px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7);
+        box-shadow: 0 2px 10px rgba(0,0,0,.35);
+      }
+      .color-marker:active { cursor: grabbing; }
+      .color-marker.selected { outline: 3px solid #ffd166; }
+      .color-marker::after {
+        content: ""; position: absolute; inset: 50% auto auto 50%;
+        width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+        background: #fff; box-shadow: 0 0 0 1.5px rgba(10,20,30,.6);
+      }
+      .color-marker span { position: relative; top: -13px; }
+      .swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+      .swatch { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+      .swatch .sw-chip { height: 64px; display: flex; align-items: flex-end; padding: 8px 12px; }
+      .swatch .sw-name { font-size: 14px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.65); }
+      .swatch .sw-body { padding: 10px 12px 12px; font-size: 13.5px; line-height: 1.75; font-variant-numeric: tabular-nums; }
+      .swatch .sw-body b { font-weight: 800; }
+      .swatch .sw-body .sw-k { color: var(--muted); font-weight: 700; }
+      .de-scale { margin-top: 16px; }
+      .de-scale .scale-bar {
+        position: relative; height: 14px; border-radius: 999px;
+        background: linear-gradient(90deg, #2e9e62 0%, #8fbf4d 20%, #e8c33c 40%, #e07b39 65%, #c22f2f 100%);
+      }
+      .de-scale .scale-pin {
+        position: absolute; top: -5px; width: 4px; height: 24px; margin-left: -2px;
+        background: var(--ink); border-radius: 2px; box-shadow: 0 0 0 2px var(--card);
+      }
+      .de-scale .scale-labels {
+        display: flex; justify-content: space-between; margin-top: 5px;
+        font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums;
+      }
+      .verdict.warn { background: var(--warn-soft); color: var(--warn-ink); }
     </style>
   </head>
   <body>
@@ -462,7 +530,8 @@
         <button role="tab" aria-selected="false" data-target="panel-swatch"><span class="no">3</span>小样</button>
         <button role="tab" aria-selected="false" data-target="panel-4point"><span class="no">4</span>美标四分制</button>
         <button role="tab" aria-selected="false" data-target="panel-shrink"><span class="no">5</span>缩水·扭度</button>
-        <button role="tab" aria-selected="false" data-target="panel-camera"><span class="no">6</span>相机</button>
+        <button role="tab" aria-selected="false" data-target="panel-camera"><span class="no">6</span>密度/针数</button>
+        <button role="tab" aria-selected="false" data-target="panel-color"><span class="no">7</span>颜色值比较</button>
       </nav>
 
       <!-- 1. 价格 -->
@@ -852,10 +921,10 @@
         </div>
       </section>
 
-      <!-- 6. 相机 -->
+      <!-- 6. 密度/针数 -->
       <section class="panel" id="panel-camera">
         <div class="card">
-          <h2>相机测密度</h2>
+          <h2>密度/针数测量</h2>
           <p class="sub">将面料照片上测量框的一边对准实际尺寸，即可分析重复组织，大致测出密度。蓝线为 WPI·EPI 识别线，红线为 CPI·PPI 识别线。</p>
 
           <div class="cam-rule">
@@ -1017,7 +1086,88 @@
             </div>
           </div>
 
-          <p class="disclaimer">※ 相机测量仅供大致数值参考。起绒面料和高密面料可能难以测量。</p>
+          <p class="disclaimer">※ 密度/针数测量仅供大致数值参考。起绒面料和高密面料可能难以测量。</p>
+        </div>
+      </section>
+
+      <!-- 7. 颜色值比较 -->
+      <section class="panel" id="panel-color">
+        <div class="card">
+          <h2>颜色值比较 (ΔE)</h2>
+          <p class="sub">把两块面料并排放在同一张照片里，分别点选 A（基准色）和 B（比较色），即可算出两色的色差 ΔE。缸差、批次差有争议时，可先用这个数值大致判断。</p>
+
+          <div class="color-guide">
+            <h3>怎么拍、怎么看，才准</h3>
+            <ol>
+              <li>两块面料<b>并排平铺，在同一张照片</b>里一起拍。同一光线下拍，比较才成立——分开拍的两张照片不能比。</li>
+              <li>避开阴影、褶皱和反光，光线尽量均匀；不要开闪光灯。</li>
+              <li>把 <b>A 标记</b>拖到基准面料上，<b>B 标记</b>拖到要比较的面料上。选纯色处，避开印花、条纹和布边。</li>
+              <li>标记周围一小片区域的颜色会被平均后计算，织纹的影响会减小。</li>
+            </ol>
+            <p class="de-rule"><span class="hl">ΔE ≤ 1 可视为同一颜色</span>，肉眼几乎看不出差别；<br /><span class="hl">ΔE 超过 2，肉眼就能看出差异。</span></p>
+            <div class="de-bands">
+              <div class="de-band b1"><span class="b-range">ΔE ≤ 1</span><span class="b-text">几乎同色<br />肉眼难分辨</span></div>
+              <div class="de-band b2"><span class="b-range">1 ~ 2</span><span class="b-text">轻微差异<br />仔细看能看出</span></div>
+              <div class="de-band b3"><span class="b-range">2 ~ 3.5</span><span class="b-text">差异明显<br />一眼能看出</span></div>
+              <div class="de-band b4"><span class="b-range">ΔE &gt; 3.5</span><span class="b-text">明显不同色<br />需确认批次</span></div>
+            </div>
+          </div>
+
+          <div class="cam-actions">
+            <label class="cam-btn primary">用相机拍摄
+              <input type="file" id="color-capture" accept="image/*" capture="environment" />
+            </label>
+            <label class="cam-btn">导入照片
+              <input type="file" id="color-upload" accept="image/*" />
+            </label>
+            <button type="button" class="cam-btn" id="color-sample">样品测试</button>
+          </div>
+
+          <div class="seg wide" id="color-select" role="group" aria-label="选择标记">
+            <button type="button" data-point="a" aria-pressed="true">A 基准色</button>
+            <button type="button" data-point="b" aria-pressed="false">B 比较色</button>
+          </div>
+
+          <div class="color-stage" id="color-stage">
+            <canvas id="color-img" width="960" height="640"></canvas>
+            <span class="cam-source" id="color-source">样品 · 左右两块面料</span>
+            <div class="color-marker selected" id="color-marker-a" role="button" aria-label="A 基准色标记"><span>A</span></div>
+            <div class="color-marker" id="color-marker-b" role="button" aria-label="B 比较色标记"><span>B</span></div>
+          </div>
+          <p class="cam-hint">拖动 A / B 标记，或先选上方 A / B 再点照片，即可移动标记。</p>
+
+          <p class="cam-label">取样范围（标记周围平均的范围）</p>
+          <div class="cam-rotate">
+            <input type="range" id="color-radius" min="1" max="6" step="0.5" value="2.5" aria-label="取样范围" />
+            <span class="rot-val" id="color-radius-val">2.5%</span>
+          </div>
+
+          <div class="swatches">
+            <div class="swatch">
+              <div class="sw-chip" id="color-chip-a"><span class="sw-name">A 基准色</span></div>
+              <div class="sw-body" id="color-body-a">—</div>
+            </div>
+            <div class="swatch">
+              <div class="sw-chip" id="color-chip-b"><span class="sw-name">B 比较色</span></div>
+              <div class="sw-body" id="color-body-b">—</div>
+            </div>
+          </div>
+
+          <div class="results one" style="margin-top:14px">
+            <div class="result">
+              <div class="r-label">色差 ΔE (CIEDE2000)</div>
+              <div class="r-value" id="color-de">—</div>
+              <div class="r-unit" id="color-de-note">ΔE ≤ 1 同一颜色 · 超过 2 肉眼可见差异</div>
+            </div>
+          </div>
+          <div class="de-scale" aria-hidden="true">
+            <div class="scale-bar"><span class="scale-pin" id="color-scale-pin" style="left:0%"></span></div>
+            <div class="scale-labels"><span>0 同色</span><span>1</span><span>2 可见差异</span><span>3.5</span><span>5+ 不同色</span></div>
+          </div>
+          <div class="verdict" id="color-verdict">—</div>
+          <p class="ref-line" id="color-direction"></p>
+
+          <p class="disclaimer">※ 手机相机有自动白平衡和曝光，ΔE 仅供大致判断。正式判定请以测色仪或标准光源箱（D65）结果为准。</p>
         </div>
       </section>
 
@@ -1864,6 +2014,267 @@
         window.addEventListener("resize", drawOverlay);
         renderStructures();
         makeSample("knit");
+      })();
+    </script>
+    <script>
+      /* ---------- 7. color value comparison (ΔE, CIEDE2000) ---------- */
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+        var stage = $("color-stage"), canvas = $("color-img");
+        var points = { a: { x: 0.25, y: 0.5 }, b: { x: 0.75, y: 0.5 } };
+        var selected = "a";
+        var radiusPct = 2.5;
+
+        function hex(c) {
+          function h(v) { return ("0" + Math.round(clamp(v, 0, 255)).toString(16)).slice(-2); }
+          return ("#" + h(c.r) + h(c.g) + h(c.b)).toUpperCase();
+        }
+        function rgbCss(c) {
+          return "rgb(" + Math.round(c.r) + "," + Math.round(c.g) + "," + Math.round(c.b) + ")";
+        }
+
+        /* average color in a disc around the marker */
+        function sample(p) {
+          var W = canvas.width, H = canvas.height;
+          var cx = p.x * W, cy = p.y * H;
+          var rad = Math.max(3, radiusPct / 100 * W);
+          var x0 = Math.max(0, Math.floor(cx - rad)), x1 = Math.min(W - 1, Math.ceil(cx + rad));
+          var y0 = Math.max(0, Math.floor(cy - rad)), y1 = Math.min(H - 1, Math.ceil(cy + rad));
+          var data = canvas.getContext("2d", { willReadFrequently: true })
+            .getImageData(x0, y0, x1 - x0 + 1, y1 - y0 + 1).data;
+          var step = rad > 60 ? 3 : 1;
+          var sr = 0, sg = 0, sb = 0, n = 0;
+          for (var y = y0; y <= y1; y += step) {
+            for (var x = x0; x <= x1; x += step) {
+              var dx = x - cx, dy = y - cy;
+              if (dx * dx + dy * dy > rad * rad) continue;
+              var i = ((y - y0) * (x1 - x0 + 1) + (x - x0)) * 4;
+              sr += data[i]; sg += data[i + 1]; sb += data[i + 2]; n++;
+            }
+          }
+          if (!n) return { r: 0, g: 0, b: 0 };
+          return { r: sr / n, g: sg / n, b: sb / n };
+        }
+
+        /* sRGB -> CIE Lab (D65) */
+        function toLab(c) {
+          function lin(v) {
+            v /= 255;
+            return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+          }
+          var r = lin(c.r), g = lin(c.g), b = lin(c.b);
+          var x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
+          var y = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 1.0;
+          var z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+          function f(t) { return t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; }
+          var fx = f(x), fy = f(y), fz = f(z);
+          return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
+        }
+
+        /* CIEDE2000 color difference */
+        function deltaE00(l1, l2) {
+          var rad = Math.PI / 180;
+          var c1 = Math.hypot(l1.a, l1.b), c2 = Math.hypot(l2.a, l2.b);
+          var cAvg = (c1 + c2) / 2;
+          var cAvg7 = Math.pow(cAvg, 7);
+          var G = 0.5 * (1 - Math.sqrt(cAvg7 / (cAvg7 + Math.pow(25, 7))));
+          var a1p = (1 + G) * l1.a, a2p = (1 + G) * l2.a;
+          var c1p = Math.hypot(a1p, l1.b), c2p = Math.hypot(a2p, l2.b);
+          function hp(ap, b) {
+            if (ap === 0 && b === 0) return 0;
+            var h = Math.atan2(b, ap) / rad;
+            return h < 0 ? h + 360 : h;
+          }
+          var h1p = hp(a1p, l1.b), h2p = hp(a2p, l2.b);
+          var dLp = l2.L - l1.L;
+          var dCp = c2p - c1p;
+          var dhp = 0;
+          if (c1p * c2p !== 0) {
+            dhp = h2p - h1p;
+            if (dhp > 180) dhp -= 360;
+            else if (dhp < -180) dhp += 360;
+          }
+          var dHp = 2 * Math.sqrt(c1p * c2p) * Math.sin(dhp / 2 * rad);
+          var Lavg = (l1.L + l2.L) / 2;
+          var CpAvg = (c1p + c2p) / 2;
+          var HpAvg;
+          if (c1p * c2p === 0) HpAvg = h1p + h2p;
+          else if (Math.abs(h1p - h2p) <= 180) HpAvg = (h1p + h2p) / 2;
+          else HpAvg = (h1p + h2p + (h1p + h2p < 360 ? 360 : -360)) / 2;
+          var T = 1 - 0.17 * Math.cos((HpAvg - 30) * rad)
+                    + 0.24 * Math.cos(2 * HpAvg * rad)
+                    + 0.32 * Math.cos((3 * HpAvg + 6) * rad)
+                    - 0.20 * Math.cos((4 * HpAvg - 63) * rad);
+          var dTheta = 30 * Math.exp(-Math.pow((HpAvg - 275) / 25, 2));
+          var CpAvg7 = Math.pow(CpAvg, 7);
+          var Rc = 2 * Math.sqrt(CpAvg7 / (CpAvg7 + Math.pow(25, 7)));
+          var Sl = 1 + 0.015 * Math.pow(Lavg - 50, 2) / Math.sqrt(20 + Math.pow(Lavg - 50, 2));
+          var Sc = 1 + 0.045 * CpAvg;
+          var Sh = 1 + 0.015 * CpAvg * T;
+          var Rt = -Math.sin(2 * dTheta * rad) * Rc;
+          var tL = dLp / Sl, tC = dCp / Sc, tH = dHp / Sh;
+          return Math.sqrt(tL * tL + tC * tC + tH * tH + Rt * tC * tH);
+        }
+
+        function fmtLab(l) {
+          return "L " + l.L.toFixed(1) + " · a " + l.a.toFixed(1) + " · b " + l.b.toFixed(1);
+        }
+
+        function render() {
+          ["a", "b"].forEach(function (k) {
+            var m = $("color-marker-" + k);
+            m.style.left = points[k].x * 100 + "%";
+            m.style.top = points[k].y * 100 + "%";
+            m.classList.toggle("selected", k === selected);
+          });
+          var ca = sample(points.a), cb = sample(points.b);
+          var la = toLab(ca), lb = toLab(cb);
+          $("color-marker-a").style.background = rgbCss(ca);
+          $("color-marker-b").style.background = rgbCss(cb);
+          $("color-chip-a").style.background = rgbCss(ca);
+          $("color-chip-b").style.background = rgbCss(cb);
+          $("color-body-a").innerHTML =
+            "<span class='sw-k'>颜色值</span> <b>" + hex(ca) + "</b><br />" +
+            "<span class='sw-k'>RGB</span> <b>" + Math.round(ca.r) + ", " + Math.round(ca.g) + ", " + Math.round(ca.b) + "</b><br />" +
+            "<span class='sw-k'>Lab</span> <b>" + fmtLab(la) + "</b>";
+          $("color-body-b").innerHTML =
+            "<span class='sw-k'>颜色值</span> <b>" + hex(cb) + "</b><br />" +
+            "<span class='sw-k'>RGB</span> <b>" + Math.round(cb.r) + ", " + Math.round(cb.g) + ", " + Math.round(cb.b) + "</b><br />" +
+            "<span class='sw-k'>Lab</span> <b>" + fmtLab(lb) + "</b>";
+
+          var de = deltaE00(la, lb);
+          $("color-de").textContent = de.toFixed(2);
+          $("color-scale-pin").style.left = clamp(de / 5 * 100, 0, 100) + "%";
+          var verdict = $("color-verdict");
+          var label, cls;
+          if (de <= 1) { label = "几乎同色"; cls = "pass"; }
+          else if (de <= 2) { label = "轻微差异"; cls = "warn"; }
+          else if (de <= 3.5) { label = "差异明显"; cls = "fail"; }
+          else { label = "明显不同色"; cls = "fail"; }
+          verdict.className = "verdict " + cls;
+          verdict.innerHTML = label +
+            "<small>ΔE ≤ 1 可视为同一颜色 · 超过 2 肉眼就能看出差异</small>";
+
+          var parts = [];
+          var dL = lb.L - la.L, da = lb.a - la.a, db = lb.b - la.b;
+          if (Math.abs(dL) >= 0.4) parts.push(dL > 0 ? "更亮（偏浅）" : "更暗（偏深）");
+          if (Math.abs(da) >= 0.4) parts.push(da > 0 ? "偏红" : "偏绿");
+          if (Math.abs(db) >= 0.4) parts.push(db > 0 ? "偏黄" : "偏蓝");
+          $("color-direction").innerHTML = parts.length
+            ? "B 与 A 相比：<b>" + parts.join(" · ") + "</b>"
+            : "B 与 A 的明暗和色相都非常接近。";
+        }
+
+        function selectPoint(k) {
+          selected = k;
+          $("color-select").querySelectorAll("button").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-point") === k ? "true" : "false");
+          });
+          render();
+        }
+        $("color-select").querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () { selectPoint(btn.getAttribute("data-point")); });
+        });
+
+        /* drag markers / tap to place the selected marker */
+        var dragging = null;
+        function stageFrac(e) {
+          var rect = stage.getBoundingClientRect();
+          return {
+            x: clamp((e.clientX - rect.left) / rect.width, 0.01, 0.99),
+            y: clamp((e.clientY - rect.top) / rect.height, 0.01, 0.99),
+            w: rect.width, h: rect.height
+          };
+        }
+        stage.addEventListener("pointerdown", function (e) {
+          var p = stageFrac(e);
+          var da = Math.hypot((p.x - points.a.x) * p.w, (p.y - points.a.y) * p.h);
+          var db = Math.hypot((p.x - points.b.x) * p.w, (p.y - points.b.y) * p.h);
+          if (Math.min(da, db) <= 44) dragging = da <= db ? "a" : "b";
+          else dragging = selected;
+          if (dragging !== selected) selectPoint(dragging);
+          points[dragging] = { x: p.x, y: p.y };
+          stage.setPointerCapture(e.pointerId);
+          e.preventDefault();
+          render();
+        });
+        stage.addEventListener("pointermove", function (e) {
+          if (!dragging) return;
+          var p = stageFrac(e);
+          points[dragging] = { x: p.x, y: p.y };
+          render();
+        });
+        function endDrag() { dragging = null; }
+        stage.addEventListener("pointerup", endDrag);
+        stage.addEventListener("pointercancel", endDrag);
+
+        $("color-radius").addEventListener("input", function (e) {
+          radiusPct = parseFloat(e.target.value);
+          $("color-radius-val").textContent = radiusPct.toFixed(1) + "%";
+          render();
+        });
+
+        /* ---------- image input ---------- */
+        function loadFile(file) {
+          if (!file) return;
+          function drawSource(source, w, h) {
+            var scale = Math.min(1, 1800 / Math.max(w, h));
+            canvas.width = Math.round(w * scale);
+            canvas.height = Math.round(h * scale);
+            canvas.getContext("2d").drawImage(source, 0, 0, canvas.width, canvas.height);
+            stage.style.aspectRatio = canvas.width + " / " + canvas.height;
+            points = { a: { x: 0.25, y: 0.5 }, b: { x: 0.75, y: 0.5 } };
+            $("color-source").textContent = file.name || "拍摄的照片";
+            render();
+          }
+          if (window.createImageBitmap) {
+            createImageBitmap(file, { imageOrientation: "from-image" }).then(function (bmp) {
+              drawSource(bmp, bmp.width, bmp.height);
+            }).catch(function () { loadViaImg(); });
+          } else loadViaImg();
+          function loadViaImg() {
+            var url = URL.createObjectURL(file);
+            var im = new Image();
+            im.onload = function () { drawSource(im, im.naturalWidth, im.naturalHeight); URL.revokeObjectURL(url); };
+            im.src = url;
+          }
+        }
+        $("color-capture").addEventListener("change", function (e) { loadFile(e.target.files[0]); e.target.value = ""; });
+        $("color-upload").addEventListener("change", function (e) { loadFile(e.target.files[0]); e.target.value = ""; });
+        $("color-sample").addEventListener("click", makeSample);
+
+        /* ---------- sample: two fabric swatches side by side ---------- */
+        function makeSample() {
+          var W = 960, H = 640;
+          canvas.width = W; canvas.height = H;
+          stage.style.aspectRatio = "3 / 2";
+          var ctx = canvas.getContext("2d");
+          var img = ctx.createImageData(W, H);
+          var left = { r: 46, g: 74, b: 99 };
+          var right = { r: 55, g: 83, b: 107 };
+          for (var y = 0; y < H; y++) {
+            for (var x = 0; x < W; x++) {
+              var c = x < W / 2 ? left : right;
+              var weave = 7 * Math.cos(2 * Math.PI * x / 7) + 5 * Math.cos(2 * Math.PI * y / 6)
+                        + ((x * 31 + y * 17) % 7 - 3) * 1.2;
+              var seam = Math.abs(x - W / 2) < 3 ? -34 : 0;
+              var i = (y * W + x) * 4;
+              img.data[i] = clamp(c.r + weave + seam, 0, 255);
+              img.data[i + 1] = clamp(c.g + weave + seam, 0, 255);
+              img.data[i + 2] = clamp(c.b + weave + seam, 0, 255);
+              img.data[i + 3] = 255;
+            }
+          }
+          ctx.putImageData(img, 0, 0);
+          points = { a: { x: 0.25, y: 0.5 }, b: { x: 0.75, y: 0.5 } };
+          $("color-source").textContent = "样品 · 左右两块面料";
+          render();
+        }
+
+        makeSample();
       })();
     </script>
   </body>
